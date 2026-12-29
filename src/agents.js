@@ -163,8 +163,9 @@ const AGENTS = {
   },
   kiro: {
     label: 'Kiro CLI',
-    // kiro-cli launches kiro-cli-chat (and kiro-cli-term); the Kiro editor is not matched
-    match: p => nameIs(p, /^kiro-cli(?:-chat|-term)?(?:\.exe)?$/i),
+    // kiro-cli launches kiro-cli-chat. kiro-cli-term is not a session: Kiro's shell integration
+    // wraps every interactive shell in one, chat or no chat (kirodotdev/Kiro#5711, #12166).
+    match: p => nameIs(p, /^kiro-cli(?:-chat)?(?:\.exe)?$/i),
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
   },

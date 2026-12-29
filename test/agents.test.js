@@ -141,7 +141,6 @@ const SHAPES = {
   kiro: [
     proc(1, 0, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
     proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
-    proc(1, 0, 'kiro-cli-term', '/home/dev/.local/bin/kiro-cli-term'),
     proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
   ],
 }
@@ -207,6 +206,8 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'Kiro', '/Applications/Kiro.app/Contents/MacOS/Kiro'),
     proc(1, 0, 'kiro', '/usr/local/bin/kiro'),
     proc(1, 0, 'kiro-cli-helper', 'kiro-cli-helper --serve'),
+    proc(1, 0, 'kiro-cli-term', '/home/dev/.local/bin/kiro-cli-term'),
+    proc(1, 0, 'kiro-cli-term', 'bash (kiro-cli-term)'),
     proc(1, 0, 'bash', 'bash -c "kiro-cli chat"'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
@@ -266,6 +267,18 @@ test('kiro-cli and its kiro-cli-chat child count as one session', () => {
     proc(21, 20, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
   ]
   assert.deepStrictEqual(sessionRoots(procs).map(r => [r.proc.pid, r.agent]), [[20, 'kiro']])
+})
+
+test("Kiro's shell wrapper is not a session, and two chats under one wrapper stay two", () => {
+  const procs = [
+    proc(30, 1, 'kiro-cli-term', 'zsh (kiro-cli-term)'),
+    proc(31, 30, 'zsh', '-zsh'),
+    proc(32, 31, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
+    proc(33, 31, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
+    proc(40, 1, 'kiro-cli-term', 'zsh (kiro-cli-term)'),
+    proc(41, 40, 'zsh', '-zsh'),
+  ]
+  assert.deepStrictEqual(sessionRoots(procs).map(r => r.proc.pid), [32, 33])
 })
 
 test('Rovo Dev and its ACLI launcher count as one session', () => {

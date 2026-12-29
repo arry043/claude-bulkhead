@@ -71,7 +71,7 @@ What can happen in the start-up window:
 2. Agent B, in another session, starts a server on 3100, for example `next dev -p 3100`, or `npm run dev` in a project whose dev script or config uses 3100. port-guard sees nothing on 3100 and allows it. B's server binds 3100.
 3. A starts its server on 3100. It fails to bind, or the framework moves it to the next port, and A may go on testing `localhost:3100` against B's server.
 
-If step 2 comes after A has started listening, port-guard blocks B as usual, provided B's server belongs to a different live session that bulkhead can attribute.
+If step 2 comes after A has started listening, port-guard blocks B as usual, provided A's server belongs to a different live session that bulkhead can attribute. port-guard does not read the command behind `kith run --` or `kith mutex <name> --`, so a server started through either is not checked.
 
 #### Practical workaround today
 
