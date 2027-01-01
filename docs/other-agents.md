@@ -92,6 +92,7 @@ Each row was checked against the agent's own documentation or source (links belo
 | Qoder CLI | none (not set up by bulkhead) | none | nothing, sessions only | `qodercli`, `qodercli.exe`, or `node .../@qoder-ai/qodercli/bundle/{qoder-npm-dispatcher.cjs,qodercli.js}`, or npm's link `node .../bin/qoder` (the Qoder editor is not matched) |
 | Auggie CLI | none (not set up by bulkhead) | none | nothing, sessions only | `auggie`, `auggie.exe`, or `node .../@augmentcode/auggie/...` / `auggie-v2.mjs` |
 | Kiro CLI | none (not set up by bulkhead) | none | nothing, sessions only | `kiro-cli`, `kiro-cli-chat` (with or without `.exe`); not `kiro-cli-term`, which wraps every shell when Kiro's shell integration is on |
+| Letta Code | none (not set up by bulkhead) | none | nothing, sessions only | `letta`, `letta.exe`, or `node .../@letta-ai/letta-code/...` / `letta.js` |
 
 The opencode, Amp and Pi rows install a small plugin, because those agents extend through code, not through a command. The plugin pipes `{ command, cwd, session_id }` to `bulkhead hook --agent opencode|amp|pi` and turns exit code 2 into the agent's own rejection. Pi's extension runs the hook as a child process without blocking Pi while it waits.
 
@@ -128,6 +129,7 @@ Goose, Crush, Aider, Kilo Code, OpenHands, Mistral Vibe, Continue CLI, Rovo CLI 
 - Qoder CLI: [`@qoder-ai/qodercli` npm package](https://www.npmjs.com/package/@qoder-ai/qodercli) v1.2.7 (`bin`: `qoder` -> `bundle/qoder-npm-dispatcher.cjs`, `qodercli` -> `bundle/qodercli.js`; `$QODER_CONFIG_DIR` overrides config root) and [Qoder CLI settings reference](https://docs.qoder.com/cli/settings-reference) (`~/.qoder/settings.json`).
 - Auggie CLI: [`@augmentcode/auggie` npm package](https://www.npmjs.com/package/@augmentcode/auggie) v1.3.1 (`bin`: `auggie` -> `auggie-v2.mjs`) and [Augment documentation](https://docs.augmentcode.com) (`~/.augment/settings.json`).
 - Kiro CLI: [official CLI documentation](https://kiro.dev/docs/cli/), the [install script](https://cli.kiro.dev/install) (`kiro-cli` and `kiro-cli-chat`) and the [themes page](https://kiro.dev/docs/cli/terminal-ui/themes/) (`~/.kiro/`, or `$KIRO_HOME`). `kiro-cli-term` is the shell wrapper described in [kirodotdev/Kiro#5711](https://github.com/kirodotdev/Kiro/issues/5711) and [#12166](https://github.com/kirodotdev/Kiro/issues/12166).
+- Letta Code: [`@letta-ai/letta-code` package.json](https://github.com/letta-ai/letta-code/blob/main/package.json) (v0.34.134, `bin: { "letta": "dist/letta.js" }`) and [`src/utils/settings-path.ts`](https://github.com/letta-ai/letta-code/blob/main/src/utils/settings-path.ts) (`~/.letta/`, overridden by `$LETTA_CONFIG_DIR` or legacy `$LETTA_HOME`).
 
 The process patterns come from each package's published `bin` entry and the launcher source (`codex-cli/bin/codex.js`, Gemini's `relaunch.ts`) and install script, not from running the agents. If an agent's launcher changes and a session is not listed in `bulkhead status`, the guards for it still work; only the cross-session ownership for that agent is missing.
 
