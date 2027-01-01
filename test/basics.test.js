@@ -86,6 +86,8 @@ test('rm-empty-var: a path command\'s output deleted as a whole (anthropics/clau
 test('rm-empty-var: rsync --delete into an empty destination (anthropics/claude-code#109735)', () => {
   for (const cmd of ['rsync -a --delete src/ $R/', 'rsync -a --delete-after src/ "${R}"/', 'rsync -av --delete src/ dst/ $R',
     'rsync -a --del ./ $(cygpath -u "$X")/',
+    // the same wipe on plain Linux, where ls printed nothing for a folder that did not exist
+    'for q in a b; do\n  d=$(ls -d some/folder/pack-$q)\n  rsync -a --delete $SRC/pack-$q/ $d/\ndone',
     'wsl -d Ubuntu-24.04 -- bash -lc \'set -u; mkdir -p $R; rsync -a --delete --exclude node_modules /mnt/d/p/ $R/\'',
     'wsl -d Ubuntu-24.04 -- bash -lc \'rm -rf $R/\'', 'wsl -- rm -rf $R/']) {
     assert.strictEqual(ruleFor(cmd), 'rm-empty-var', cmd)

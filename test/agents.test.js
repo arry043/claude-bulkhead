@@ -254,6 +254,7 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'kiro-cli-term', '/home/dev/.local/bin/kiro-cli-term'),
     proc(1, 0, 'kiro-cli-term', 'bash (kiro-cli-term)'),
     proc(1, 0, 'bash', 'bash -c "kiro-cli chat"'),
+    proc(1, 0, 'Letta', '/Applications/Letta.app/Contents/MacOS/Letta'),
     proc(1, 0, 'letta-helper', 'letta-helper --serve'),
     proc(1, 0, 'node', 'node /home/dev/app/letta-utils.js'),
     proc(1, 0, 'vim', 'vim letta.md'),

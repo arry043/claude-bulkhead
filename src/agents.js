@@ -197,8 +197,8 @@ const AGENTS = {
   },
   letta: {
     label: 'Letta Code',
-    // @letta-ai/letta-code publishes bin `letta` -> dist/letta.js
-    match: p => nameIs(p, /^letta(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@letta-ai[\\/]letta-code[\\/]/.test(p.cmd) || script('letta').test(p.cmd))),
+    // @letta-ai/letta-code publishes bin `letta` -> dist/letta.js. Case matters: a desktop app would be `Letta`.
+    match: p => nameIs(p, /^letta(?:\.exe)?$/) || (RUNTIME.test(p.name) && (/@letta-ai[\\/]letta-code[\\/]/.test(p.cmd) || script('letta').test(p.cmd))),
     dirs: ['.letta'],
     homeEnv: ['LETTA_CONFIG_DIR', 'LETTA_HOME'],
   },
