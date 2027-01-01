@@ -13,6 +13,8 @@ const AIDER = /^aider(?:\.exe)?$/i
 const KIMI = /^kimi(?:-cli|-code)?(?:\.exe)?$/i
 const OPENHANDS = /^openhands(?:\.exe)?$/i
 const VIBE = /^vibe(?:\.exe)?$/i
+// The COIN-OR solver is also called `cbc`; PuLP and Pyomo always hand it a model file.
+const CBC_MODEL = /\.(?:mps|lp)(?:\.gz|\.bz2)?["']?(?:\s|$)/i
 const COMMAND_WORD = /^\s*(?:"([^"]+)"|'([^']+)'|(\S+))/
 const nameIs = (p, re) => re.test(p.name || '') || re.test(basename(p.cmd))
 
@@ -161,6 +163,15 @@ const AGENTS = {
     match: isRovo,
     dirs: ['.rovo', '.rovodev'],
   },
+  codebuddy: {
+    label: 'CodeBuddy Code',
+    // @tencent-ai/codebuddy-code publishes codebuddy, codebuddy-code, and cbc (all bin/codebuddy).
+    // Helper bins (cbc-prewarm, codebuddy-lowmem, codebuddy-acp-server) are excluded.
+    // Case matters: `CodeBuddy` is Tencent's desktop editor.
+    match: p => nameIs(p, /^codebuddy(?:-code)?(?:\.exe)?$/) || (nameIs(p, /^cbc(?:\.exe)?$/) && !CBC_MODEL.test(p.cmd)) || (RUNTIME.test(p.name) && (/@tencent-ai[\\/]codebuddy-code[\\/]bin[\\/]codebuddy(?:\.[cm]?js)?(?=["']?(?:\s|$))/.test(p.cmd) || script('(?:codebuddy(?:-code)?|cbc)').test(p.cmd))),
+    dirs: ['.codebuddy'],
+    homeEnv: 'CODEBUDDY_CONFIG_DIR',
+  },
   kiro: {
     label: 'Kiro CLI',
     // kiro-cli launches kiro-cli-chat. kiro-cli-term is not a session: Kiro's shell integration
@@ -168,14 +179,6 @@ const AGENTS = {
     match: p => nameIs(p, /^kiro-cli(?:-chat)?(?:\.exe)?$/i),
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
-  },
-  codebuddy: {
-    label: 'CodeBuddy Code',
-    // @tencent-ai/codebuddy-code publishes codebuddy, codebuddy-code, and cbc (all bin/codebuddy).
-    // Helper bins (cbc-prewarm, codebuddy-lowmem, codebuddy-acp-server) are excluded.
-    match: p => nameIs(p, /^(?:codebuddy(?:-code)?|cbc)(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@tencent-ai[\\/]codebuddy-code[\\/]bin[\\/]codebuddy(?:\.[cm]?js)?(?=["']?(?:\s|$))/.test(p.cmd) || script('(?:codebuddy(?:-code)?|cbc)').test(p.cmd))),
-    dirs: ['.codebuddy'],
-    homeEnv: 'CODEBUDDY_CONFIG_DIR',
   },
 }
 
