@@ -166,6 +166,12 @@ const SHAPES = {
     proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
     proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
   ],
+  junie: [
+    proc(1, 0, 'junie', '/home/dev/.local/bin/junie'),
+    proc(1, 0, 'junie.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\junie.exe"'),
+    proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@jetbrains/junie/bin/index.js'),
+    proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@jetbrains\\junie\\bin\\index.js"'),
+  ],
   letta: [
     proc(1, 0, 'letta', '/home/dev/.local/bin/letta'),
     proc(1, 0, 'letta.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\letta.exe"'),
@@ -258,6 +264,10 @@ test('leaves look-alikes alone', () => {
     proc(1, 0, 'letta-helper', 'letta-helper --serve'),
     proc(1, 0, 'node', 'node /home/dev/app/letta-utils.js'),
     proc(1, 0, 'vim', 'vim letta.md'),
+    proc(1, 0, 'idea64', '/opt/idea/bin/idea64'),
+    proc(1, 0, 'junie-helper', 'junie-helper --serve'),
+    proc(1, 0, 'node', 'node /home/dev/app/junie-utils.js'),
+    proc(1, 0, 'vim', 'vim junie.md'),
   ]) assert.strictEqual(agentOf(p), null, p.cmd)
   assert.strictEqual(agentOf(null), null)
 })
@@ -276,6 +286,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('auggie'), 'Auggie CLI')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
   assert.strictEqual(agentLabel('letta'), 'Letta Code')
+  assert.strictEqual(agentLabel('junie'), 'Junie CLI')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')
   assert.strictEqual(agentLabel('newagent'), 'newagent')
