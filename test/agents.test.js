@@ -155,16 +155,16 @@ const SHAPES = {
     proc(1, 0, 'node', 'node /opt/homebrew/bin/qoder'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@qoder-ai\\qodercli\\bundle\\qoder-npm-dispatcher.cjs"'),
   ],
-  kiro: [
-    proc(1, 0, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
-    proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
-    proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
-  ],
   auggie: [
     proc(1, 0, 'auggie', '/home/dev/.local/bin/auggie'),
     proc(1, 0, 'auggie.exe', '"C:\\Users\\dev\\AppData\\Roaming\\npm\\auggie.exe"'),
     proc(1, 0, 'node', 'node /usr/local/lib/node_modules/@augmentcode/auggie/auggie-v2.mjs'),
     proc(1, 0, 'node.exe', '"C:\\Program Files\\nodejs\\node.exe" "C:\\Users\\dev\\AppData\\Roaming\\npm\\node_modules\\@augmentcode\\auggie\\auggie-v2.mjs"'),
+  ],
+  kiro: [
+    proc(1, 0, 'kiro-cli', '/home/dev/.local/bin/kiro-cli chat'),
+    proc(1, 0, 'kiro-cli-chat', '/home/dev/.local/bin/kiro-cli-chat'),
+    proc(1, 0, 'kiro-cli.exe', '"C:\\Users\\dev\\.local\\bin\\kiro-cli.exe" chat'),
   ],
 }
 
@@ -263,6 +263,7 @@ test('labels', () => {
   assert.strictEqual(agentLabel('rovo'), 'Rovo')
   assert.strictEqual(agentLabel('codebuddy'), 'CodeBuddy Code')
   assert.strictEqual(agentLabel('qoder'), 'Qoder CLI')
+  assert.strictEqual(agentLabel('auggie'), 'Auggie CLI')
   assert.strictEqual(agentLabel('kiro'), 'Kiro CLI')
   assert.strictEqual(agentLabel('claude'), 'Claude')
   assert.strictEqual(agentLabel(undefined), 'Claude')

@@ -181,6 +181,12 @@ const AGENTS = {
     dirs: ['.qoder'],
     homeEnv: 'QODER_CONFIG_DIR',
   },
+  auggie: {
+    label: 'Auggie CLI',
+    // @augmentcode/auggie publishes `auggie` -> `auggie-v2.mjs` (runs under Node); config lives in ~/.augment.
+    match: p => nameIs(p, /^auggie(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@augmentcode[\\/]auggie[\\/]/.test(p.cmd) || script('auggie(?:-v2)?').test(p.cmd))),
+    dirs: ['.augment'],
+  },
   kiro: {
     label: 'Kiro CLI',
     // kiro-cli launches kiro-cli-chat. kiro-cli-term is not a session: Kiro's shell integration
@@ -188,12 +194,6 @@ const AGENTS = {
     match: p => nameIs(p, /^kiro-cli(?:-chat)?(?:\.exe)?$/i),
     dirs: ['.kiro'],
     homeEnv: 'KIRO_HOME',
-  },
-  auggie: {
-    label: 'Auggie CLI',
-    // @augmentcode/auggie publishes `auggie` -> `auggie-v2.mjs` (runs under Node); config lives in ~/.augment.
-    match: p => nameIs(p, /^auggie(?:\.exe)?$/i) || (RUNTIME.test(p.name) && (/@augmentcode[\\/]auggie[\\/]/.test(p.cmd) || script('auggie(?:-v2)?').test(p.cmd))),
-    dirs: ['.augment'],
   },
 }
 
